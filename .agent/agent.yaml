@@ -1,0 +1,7 @@
+# Cómo se construye y se prueba esta aplicación (spec de AGM, §4.2).
+image: .agent/sandbox.Dockerfile
+setup: npm ci
+test:
+  quick: npm test
+  full: npm test
+context: CLAUDE.md

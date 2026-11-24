@@ -1,0 +1,10 @@
+{
+  "name": "agm-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aplicación de prueba de AGM: un fallo sembrado para que el agente lo arregle.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
