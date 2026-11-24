@@ -7,3 +7,8 @@ test("los decimales van con coma y siempre dos", () => {
   assert.equal(formatearImporte(5), "5,00 €");
   assert.equal(formatearImporte(12.5), "12,50 €");
 });
+
+test("los miles van con punto", () => {
+  assert.equal(formatearImporte(1234.5), "1.234,50 €");
+  assert.equal(formatearImporte(1234567.891), "1.234.567,89 €");
+});
