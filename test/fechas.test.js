@@ -13,3 +13,7 @@ test("los días hasta una fecha, y negativos si ya pasó", () => {
   assert.equal(diasHasta(new Date(2026, 10, 30), hoy), 6);
   assert.equal(diasHasta(new Date(2026, 10, 20), hoy), -4);
 });
+
+test("el mes se muestra en base 1: el 5 de noviembre es 05/11/2026", () => {
+  assert.equal(formatearFecha(new Date(2026, 10, 5)), "05/11/2026");
+});
