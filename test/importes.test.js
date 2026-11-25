@@ -12,3 +12,8 @@ test("los miles van con punto", () => {
   assert.equal(formatearImporte(1234.5), "1.234,50 €");
   assert.equal(formatearImporte(1234567.891), "1.234.567,89 €");
 });
+
+test("los números de cuatro cifras también llevan punto", () => {
+  assert.equal(formatearImporte(1000), "1.000,00 €");
+  assert.equal(formatearImporte(-1234.5), "-1.234,50 €");
+});
