@@ -15,3 +15,14 @@ test("el decimal va con coma y siempre una cifra", () => {
 test("los miles van con punto", () => {
   assert.equal(formatearPorcentaje(12.345), "1.234,5 %");
 });
+
+test("un porcentaje desconocido sale como guion, no como NaN", () => {
+  assert.equal(formatearPorcentaje(undefined), "—");
+  assert.equal(formatearPorcentaje(null), "—");
+  assert.equal(formatearPorcentaje(NaN), "—");
+  assert.equal(formatearPorcentaje("abc"), "—");
+});
+
+test("el cero sigue siendo un porcentaje válido", () => {
+  assert.equal(formatearPorcentaje(0), "0,0 %");
+});
