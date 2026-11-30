@@ -6,5 +6,7 @@ export async function saldo(db, cuenta) {
   const { rows } = await db.query("SELECT sum(importe) AS total FROM movimientos WHERE cuenta = $1", [
     normaliza(cuenta),
   ]);
-  return parseFloat(rows[0].total);
+  // Sin movimientos, sum() devuelve NULL: el saldo es 0, no NaN.
+  const total = rows[0].total;
+  return total === null ? 0 : parseFloat(total);
 }
