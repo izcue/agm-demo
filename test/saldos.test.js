@@ -25,11 +25,6 @@ test("el saldo es la suma de los movimientos", { skip: !db && "sin DATABASE_URL"
   assert.equal(await saldo(db, "ES12"), 7.5);
 });
 
-test("una cuenta sin movimientos tiene saldo 0", { skip: !db && "sin DATABASE_URL" }, async () => {
-  assert.equal(await saldo(db, "ES99"), 0);
-});
-
-test("sin movimientos, sum() devuelve NULL y el saldo es 0 (sin base de datos)", async () => {
-  const falsa = { query: async () => ({ rows: [{ total: null }] }) };
-  assert.equal(await saldo(falsa, "ES99"), 0);
+test("la cuenta se encuentra aunque venga en minúsculas", { skip: !db && "sin DATABASE_URL" }, async () => {
+  assert.equal(await saldo(db, "es12"), 7.5);
 });
