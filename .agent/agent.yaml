@@ -5,3 +5,4 @@ test:
   quick: npm test
   full: npm test
 context: CLAUDE.md
+services: [postgres-18]
