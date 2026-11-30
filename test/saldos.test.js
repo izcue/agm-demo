@@ -24,3 +24,7 @@ after(async () => {
 test("el saldo es la suma de los movimientos", { skip: !db && "sin DATABASE_URL" }, async () => {
   assert.equal(await saldo(db, "ES12"), 7.5);
 });
+
+test("la cuenta se encuentra aunque venga en minúsculas", { skip: !db && "sin DATABASE_URL" }, async () => {
+  assert.equal(await saldo(db, "es12"), 7.5);
+});
